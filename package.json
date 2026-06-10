@@ -1,6 +1,6 @@
 {
   "name": "@nexsend/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Isomorphic SDK for the nexSend transactional email API.",
   "license": "MIT",
   "type": "module",
@@ -14,8 +14,21 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "README.md", "CHANGELOG.md"],
-  "keywords": ["email", "transactional-email", "cloudflare", "nexsend", "sdk"],
+  "bin": {
+    "nexsend": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "email",
+    "transactional-email",
+    "cloudflare",
+    "nexsend",
+    "sdk"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idan003/nexsend.git"
@@ -25,12 +38,13 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
+    "@types/node": "^22.19.20",
     "tsup": "^8.3.5",
     "typescript": "^5.6.3",
     "vitest": "^2.1.8"

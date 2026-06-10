@@ -64,6 +64,33 @@ new NexSend({
 });
 ```
 
+## CLI (`npx`)
+
+The same package ships a CLI, so you can send mail and inspect your account
+without writing any code. Authenticate with the `NEXSEND_API_KEY` env var (or
+pass `--api-key`):
+
+```bash
+# Send an email
+NEXSEND_API_KEY=cm_live_... npx @nexsend/sdk send \
+  --from you@your-verified-domain.com \
+  --to user@example.com \
+  --subject "Hello" \
+  --text "Hi there"
+
+# Inspect your account
+npx @nexsend/sdk emails list --limit 5
+npx @nexsend/sdk emails get cm_email_123
+npx @nexsend/sdk domains list
+npx @nexsend/sdk api-keys list
+
+# Machine-readable output
+npx @nexsend/sdk emails list --json
+```
+
+Run `npx @nexsend/sdk --help` for the full command list. Every command exits
+non-zero on error.
+
 ## API surface
 
 | Resource      | Methods                                              |

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0
+
+Adds a CLI so the package can be run with `npx`, not just imported.
+
+### CLI (`npx @nexsend/sdk`)
+
+- New `nexsend` binary (also reachable as `npx @nexsend/sdk`) that wraps the
+  SDK. Commands: `send`, `emails list`/`get`, `domains list`/`create`/`verify`,
+  `api-keys list`, `suppressions list`, plus `--help`, `--version`, `--json`.
+- Authenticates via `NEXSEND_API_KEY` or `--api-key`; exits non-zero on errors.
+- The CLI is dependency-free and the library stays isomorphic — Node globals are
+  scoped to the CLI entrypoint only.
+
+### Build
+
+- `tsup.config.ts` now builds the library (ESM + CJS + types) and the CLI
+  (ESM, with a `#!/usr/bin/env node` shebang) as separate entrypoints.
+
 ## 0.1.0
 
 First public release of the `nexsend` SDK.
