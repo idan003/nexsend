@@ -1,6 +1,6 @@
 {
   "name": "nexsend",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Isomorphic SDK for the nexSend transactional email API.",
   "license": "MIT",
   "type": "module",

@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.0.1
+## 0.1.0
 
-First published release.
+First public release of the `nexsend` SDK.
 
 ### Renamed to `nexsend`
 
