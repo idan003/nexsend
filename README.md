@@ -1,7 +1,25 @@
-# nexsend
+# NexSend
 
-Isomorphic (Workers / Node / Deno / Bun / browser) SDK for the nexSend
-transactional email API. Zero dependencies — it only needs a `fetch`.
+The official SDK for **NexSend** — the Cloudflare-native transactional email
+platform. Send transactional email from anywhere your code runs: Cloudflare
+Workers, Node 18+, Deno, Bun, or the browser. Zero dependencies — it only needs
+a `fetch`.
+
+## Before you start
+
+The SDK talks to your NexSend account, so set that up first:
+
+1. **Create an account** → [https://dev.nexb.me/](https://dev.nexb.me/)
+   Sign up (passwordless magic link), then sign in to the dashboard.
+2. **Verify a sending domain.** In the dashboard, add the domain you'll send
+   `from` and follow the DNS steps until it shows **verified**. You can only
+   send from a domain your account has verified.
+3. **Create an API key.** Generate a key in the dashboard — it's shown **once**,
+   so copy it. This is the `apiKey` you pass to the SDK.
+4. **Read the docs.** The full guides, request/response reference, and live
+   examples live in the dashboard under **Docs** ([https://dev.nexb.me/docs](https://dev.nexb.me/docs)).
+
+Once your domain is verified and you have an API key, install the SDK and send.
 
 ## Install
 
@@ -16,10 +34,10 @@ pnpm add nexsend
 ```ts
 import { NexSend } from "nexsend";
 
-const ns = new NexSend({ apiKey: "cm_live_..." });
+const ns = new NexSend({ apiKey: process.env.NEXSEND_API_KEY });
 
 const { data, error } = await ns.emails.send({
-  from: "you@yourdomain.com",
+  from: "you@your-verified-domain.com", // must be a verified domain
   to: "user@example.com",
   subject: "Hello",
   html: "<p>Hi there</p>",
@@ -39,8 +57,8 @@ Every method returns `{ data, error }` — it never throws on an API error
 
 ```ts
 new NexSend({
-  apiKey: "cm_live_...",      // required
-  baseUrl: "https://api...",  // default https://dev-api.nexb.me
+  apiKey: "cm_live_...",      // required — created in the dashboard
+  baseUrl: "https://...",     // default https://dev-api.nexb.me
   maxRetries: 2,              // 429/5xx retries for idempotent requests
   fetch: globalThis.fetch,    // custom fetch (e.g. undici)
 });
@@ -62,6 +80,11 @@ new NexSend({
 ```ts
 await ns.emails.send(input, { idempotencyKey: crypto.randomUUID() });
 ```
+
+## Links
+
+- Dashboard & sign-up: [https://dev.nexb.me/](https://dev.nexb.me/)
+- Docs: [https://dev.nexb.me/docs](https://dev.nexb.me/docs)
 
 ## License
 
