@@ -1,5 +1,5 @@
 {
-  "name": "nexsend",
+  "name": "@nexsend/sdk",
   "version": "0.1.0",
   "description": "Isomorphic SDK for the nexSend transactional email API.",
   "license": "MIT",
@@ -21,6 +21,9 @@
     "url": "git+https://github.com/idan003/nexsend.git"
   },
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean",
     "typecheck": "tsc --noEmit",

@@ -24,15 +24,15 @@ Once your domain is verified and you have an API key, install the SDK and send.
 ## Install
 
 ```bash
-npm install nexsend
+npm install @nexsend/sdk
 # or
-pnpm add nexsend
+pnpm add @nexsend/sdk
 ```
 
 ## Quick start
 
 ```ts
-import { NexSend } from "nexsend";
+import { NexSend } from "@nexsend/sdk";
 
 const ns = new NexSend({ apiKey: process.env.NEXSEND_API_KEY });
 
